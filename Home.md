@@ -1,1 +1,1 @@
-Welcome to the PDBmapper wiki!
+Welcome to the 3Dmapper wiki!
