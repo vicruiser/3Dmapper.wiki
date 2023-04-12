@@ -1,7 +1,7 @@
 ## Dependencies
 
 ### Manual installation
-Prior installation, the following dependencies MUST be installed. 
+Prior 3Dmapper installation, the following dependencies MUST be installed. 
 
 -   BLAST standalone software version >= 2.6. Follow these [instructions](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download) to download and use the command line tool.
 -   Python > 3.6
