@@ -4,10 +4,6 @@
 ``` markdown
 makestructuraldb -pdb pdb_dir/* --blast_db target_proteome_db
 ```
-  - [`makepsdb`](#makepsdb): Split the protein structure database. 
-``` markdown
-makepsdb -psdb makeinterfacedb_output.txt -s
-```
   - [`makevariantsdb`](#makevardb): Split a variants file or positions file. 
 ``` markdown
 makevariantsdb -vf variants.vep 
