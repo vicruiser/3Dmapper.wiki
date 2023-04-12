@@ -1,8 +1,8 @@
-# Index of tools
+## Commands
 
-  - [`makeinterfacedb`](#makeintdb): Create a protein structure database which includes protein-protein, protein-ligand and protein-nucleic interfaces.
+  - [`makestructuraldb`](#makestructuraldb): Create a protein structure database which includes protein-protein, protein-ligand and protein-nucleic interfaces.
 ``` markdown
-makeinterfacedb -pdb pdb_dir/* --blast_db target_proteome_db
+makestructuraldb -pdb pdb_dir/* --blast_db target_proteome_db
 ```
   - [`makepsdb`](#makepsdb): Split the protein structure database. 
 ``` markdown
