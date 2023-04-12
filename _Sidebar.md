@@ -1,7 +1,7 @@
  * [Home](https://github.com/vicruiser/3Dmapper/wiki/Home)
   * [Installation](https://github.com/vicruiser/3Dmapper/wiki/Installation)
   * [Usage](https://github.com/vicruiser/3Dmapper/wiki/Usage)
+    * [Basic commands](https://github.com/vicruiser/3Dmapper/wiki/Usage:-Basic-commands)
     * [Tutorial mode](https://github.com/vicruiser/3Dmapper/wiki/Usage%3A-Tutorial-mode)
-    * [Init mode](https://github.com/vicruiser/3Dmapper/wiki/Usage%3A-Init-mode)
     * [Command line modifiers](https://github.com/vicruiser/3Dmapper/wiki/Usage%3A-Command-line-modifiers)
   * [Roadmap](https://github.com/vicruiser/3Dmapper/wiki/Roadmap)
