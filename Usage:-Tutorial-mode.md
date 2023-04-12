@@ -1,6 +1,4 @@
-# Tutorial
-
-## <a name="makeintdb"></a> 1. Generation of a local protein structures database with `makeinterfacedb`
+## <a name="makestructuraldb"></a> 1. Generation of a local protein structures database with `makestructuraldb`
 
 For each of the considered PDB files, `makeinterfacedb` automatically will: 
 1) Extract the PDB chain sequences. 
@@ -32,6 +30,10 @@ This command will generate three files with name "target_proteome_db" and extens
   - As a list of files directly specified in the command line:
 ``` markdown
 makeinterfacedb -pdb pdb_dir/* --blast_db target_proteome_db
+```
+``` markdown
+makestructuraldb -pdb pdbfile.cif --blast_db target_proteome_db
+makestructuraldb --pdb 100d.cif.gz --blast_db human_proteome_uniprot --biolip --pident 50
 ```
 -   As a plain text file (.txt) with one PDB file path per line: 
 ``` markdown
