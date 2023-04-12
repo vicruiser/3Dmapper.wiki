@@ -1,1 +1,4 @@
 Welcome to the 3Dmapper wiki!
+
+## Overview
+To understand biological processes, interpreting genomic data is crucial. Protein structures aid in this interpretation by providing functional context for genomic coding regions. Mapping genes to proteins is simple, but inconsistencies in data formats can make it a tedious and error-prone process. Over the last 20 years, more than 20 different tools or databases have been developed to automatically map annotated positions and variants to protein structures. However, most of these methods are web-based tools, which is not ideal for dealing with large-scale genomic data. To address this, we introduce 3Dmapper, a standalone Python/R command line tool that systematically maps annotated protein positions or variants to protein structures.
