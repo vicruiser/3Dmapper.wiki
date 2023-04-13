@@ -4,4 +4,5 @@
   * [Usage](https://github.com/vicruiser/3Dmapper/wiki/Usage)
     * [Basic commands](https://github.com/vicruiser/3Dmapper/wiki/Usage:-Basic-commands)
     * [Tutorial mode](https://github.com/vicruiser/3Dmapper/wiki/Usage%3A-Tutorial-mode)
+       * [makestructuraldb](https://github.com/vicruiser/3Dmapper/wiki/Usage%3A-Tutorial-mode)
     * [Parallelization](https://github.com/vicruiser/3Dmapper/wiki/Usage:-Parallelization)
