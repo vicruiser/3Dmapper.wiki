@@ -11,4 +11,4 @@
     * [Step 2. Generation of a Variant DB](https://github.com/vicruiser/3Dmapper/wiki/Step-2:-Generation-of-a-Variant-Database)
     * [Step 3. Map Variants with Structural Database](https://github.com/vicruiser/3Dmapper/wiki/Step-3:-Map-Variants-with-Structural-Database)
     * [Step 4. Results Visualization (Optional)](https://github.com/vicruiser/3Dmapper/wiki/Step-4:-Results-Visualization-with-ChimeraX-(Optional))
- * [Parallelization](https://github.com/vicruiser/3Dmapper/wiki/Usage:-Parallelization)
+ * [Parallelization](https://github.com/vicruiser/3Dmapper/wiki/Parallelization)
