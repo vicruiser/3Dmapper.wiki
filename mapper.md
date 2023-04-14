@@ -1,21 +1,25 @@
-## <a name="mapper"></a>  4. Map variants
+Now we are ready to map positions or variants to protein structures. 
 
-Now we are ready to map positions or variants to protein structures. To this extent, as an example, we can execute the following: 
+### Input arguments: 
 
-``` markdown
-mapper -pid protID  -psdb DBs/psdb -vdb DBs/varDB -ids dict.txt  -csv -l
-```
+Input arguments of the program:
 
-Input arguments: 
-
-- `-pid`: can be a single or a list of protein, transcripts or gene IDs 
-- `-ids`: takes a **CSV** file with 3 columns, with **fixed column names** that are **"geneID","transcriptID"** and **"protID"** which contains the conversion between these 3 IDs. More specifically, this conversion file must contain the IDs appearing in the structural dataset and the positions/variants files. In other words, if the structural dataset was generated with a UniProt target proteome, then the protID column would contain UniProt IDs. Additionally, if we use a variants file generated with VEP, then the geneID and transcriptID would correspond to Ensembl IDs. 
-- `-csv`: it tells `mapper`to write the results in an output format. `hdf`format is also avaialble. 
-- `-l`, `--location`: maps variants or positions and classify them according to their possible location. If this argument is not True, results are reported only in then  which are: 
-  - Interface: positions mapping to the computed interfaces
-  - Structure: positions mapping to the rest of the structure, i.e.: it does not include interface residues. 
-  - Unmapped : positions mapping to the protein sequence but not structure was found for this piece of sequence. 
-  - NonCoding: positions that are not in protein coding genes.
-
-
-To learn about additional arguments, run ``` mapper -h ```.
+* `-pid, --prot-id`: one or more IDs of protein, transcripts or genes provided via command line or from a file
+* `-vid, --var-id`: single or list of variants ids provided via command line or from a file
+* `-psdb`: interfaces database directory (required)
+* `-vdb`, --vardb: variants database directory (required)
+* `-o, --out`: output directory (default: ./3dmapper_results)
+* `--id_mapping`: file that contains the conversion of protein, transcripts and gene IDs and optionally APPRIS isoforms IDs (required)
+* `-i, --isoform`: if available in the ID mapping file, this parameter can filter by a single or a list of APPRIS isoforms. The principal isoform is set by default. Options are: principal1, principal2, ...
+* `-c, --consequence`: filter by variant or position consequence type (default: None)
+* `-d, --dist`: threshold of interface maximum distance allowed in angstroms. By default, the maximum value will be the one selected in makeinterfacedb
+* `--pident`: threshold of sequence identity (percentage) (default: 20)
+* `-e, --evalue`: threshold of evalue (default: None)
+* `-f, --force`: force to overwrite? Inactive by default (default: False)
+* `-a, --append`: two or more calls to the program write are able to append results to the same output file (default: False)
+* `-p, --parallel`: parallelize process (default: False)
+* `-j, --jobs`: number of jobs to run in parallel (default: 1)
+* `-v, --verbose`: print progress (default: False)
+* `-l, --location`: map all variants and detect their location (default: False)
+* `-csv`: write the mapped data to a CSV file (default: False)
+* `-hdf`: write the mapped data to an HDF5 file using HDFStore (default: False)
