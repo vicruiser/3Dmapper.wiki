@@ -7,7 +7,7 @@
      * [mapper](https://github.com/vicruiser/3Dmapper/wiki/mapper)
      * [makevisualization](https://github.com/vicruiser/3Dmapper/wiki/makevisualization)
  * [Tutorial mode](https://github.com/vicruiser/3Dmapper/wiki/Usage%3A-Tutorial-mode)
-    * [Step 1. Generation of a protein structural DB](https://github.com/vicruiser/3Dmapper/wiki/Step-1:-Creating-a-Reference-Database-with-makestructuraldb)
+    * [Step 1. Generation of a protein structural DB](https://github.com/vicruiser/3Dmapper/wiki/Step-1%3A-Creating-a-Reference-Database-with-%60makestructuraldb%60)
     * [Step 2.](https://github.com/vicruiser/3Dmapper/wiki/step2)
     * [Step 3.](https://github.com/vicruiser/3Dmapper/wiki/step3)
     * [Step 4.](https://github.com/vicruiser/3Dmapper/wiki/step4)
