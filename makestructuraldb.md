@@ -27,4 +27,4 @@ The `makestructuraldb` command performs several tasks. :
 5. **Calculate interfaces**: Finally, `makestructuraldb` calculates the interfaces between proteins, ligands, and nucleic acids based on a distance cutoff. 
 
 ### Output
-The output is a set of compressed files, each containing the structural data for individual proteins that obtained hits in the filtering step. These files will be used in subsequent steps of the tutorial to map variants or positions onto the corresponding protein structures.
+The output is a set of compressed files, each containing the structural data for individual proteins that obtained hits in the filtering step. These files will be used in subsequent steps of the workflow to map variants or positions onto the corresponding protein structures.
