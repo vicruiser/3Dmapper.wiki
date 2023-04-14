@@ -6,12 +6,12 @@ To accelerate the mapping process, we need to split variants or annotated positi
 
 The input annotated genomic variants file must be either in [VCF](https://en.wikipedia.org/wiki/Variant_Call_Format), [VEP](https://www.ensembl.org/info/docs/tools/vep/vep_formats.html#defaultout) or [MAF](https://docs.gdc.cancer.gov/Data/File_Formats/MAF_Format/) default format. Additionally, a VEP-like format is admissible which must contain at least the following columns: 
 
-    Uploaded_variation
-    Gene
-    Feature
-    Consequence
-    Protein_position
-    Amino_acids
+  * Uploaded_variation
+  * Gene
+  * Feature
+  * Consequence
+  * Protein_position
+  * Amino_acids
 
 #### Positions file
 
@@ -19,14 +19,14 @@ If we want to *map a set of positions to protein structures that are NOT mutatio
 
 An example of a position file would be: 
 
-    Uploaded_variation: contains the position ID
-    Gene: can be aprotein ID
-    Feature: can be a protein ID
-    Consequence: description of this position, if any. Examples could be "conserved_position", "functional_position", etc 
-    Protein_position: position in the protein sequence
-    Amino_acids: corresponding amino acid
+* Uploaded_variation: contains the position ID
+* Gene: can be aprotein ID
+* Feature: can be a protein ID
+* Consequence: description of this position, if any. Examples could be "conserved_position", "functional_position", etc 
+* Protein_position: position in the protein sequence
+* Amino_acids: corresponding amino acid
 
-This file it is not only useful to map positions or variants to protein structures, but also to find analogous positions of one protein in other protein structures across evolution. For example, if we have identified interesting positions in the spike protein of SARS-CoV-2, we can map this positions not only to the true structure, but also to other protein homologs like the spikes of MERS and SARS-CoV, avoiding the obstacle of manual alignment and mapping. 
+This file it is not only useful to map positions or variants to protein structures, but also to find analogous positions of one protein in other protein structures across evolution. For example, if we have identified interesting positions in a protein, we can map this positions not only to the true structure, but also to other protein homologs, avoiding the obstacle of manual alignment and mapping. 
 
 ### Input arguments
 
@@ -35,7 +35,7 @@ This file it is not only useful to map positions or variants to protein structur
 
 ### What `makevariantsdb` does 
 
-Splits the file by transcript ID into individual files. 
+Splits the file by transcript ID into individual files using `command here`. 
 
 ### Output
 The following directories and files are generated:
