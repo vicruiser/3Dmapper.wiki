@@ -10,6 +10,8 @@ mapper -pid P09769 O15151 -psdb ../1-makestructuraldb/structural_db/structuralDB
 
 This command maps the variants to the protein structures in the structural database and produces four CSV files containing information about the variants based on whether they are mapped to the interface, structure, not mapped, or non-coding.
 
+  *  Input files: https://github.com/vicruiser/3Dmapper/blob/master/example/3-mapper/dict_geneprot_GRCh38_uniprot.txt
+
 3. Once the command has finished executing, you can find the resulting CSV files in the 3Dmapper/example/3-mapper directory. Note that the columns of these files contain information present in both the variants and the structural database files.
 
 Congratulations! Mapping of variants to the structural database is now complete. Great job!
