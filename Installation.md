@@ -8,7 +8,7 @@ Prior 3Dmapper installation, the following dependencies MUST be installed.
 -   R version > 3.5
 -   [GNU parallel](https://www.gnu.org/software/parallel/)
 
-## Installation of command line application
+## 3Dmapper command line application installation
 
 Execute in Terminal the following code:
 
