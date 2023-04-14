@@ -1,6 +1,6 @@
 To map variants or positions onto protein structures, we need a reference database of structural information. This database is generated using the `makestructuraldb` command. 
 
-### What `makestructuraldb` does
+## What `makestructuraldb` does
 
 The `makestructuraldb` command performs several tasks:
 
@@ -18,7 +18,7 @@ The `makestructuraldb` command performs several tasks:
 
 5. **Calculates interfaces**: Finally, `makestructuraldb` calculates the interfaces between proteins, ligands, and nucleic acids based on a distance cutoff. 
 
-### Input files
+## Input files
 
 * **PDB file(s)** or **a file with a list of PDBs** in **.pdb** or **.cif** formats. Also accepts compressed files in **.gz** format.
 * A BLAST database that was generated using the `makeblastdb` BLAST command. 
@@ -40,8 +40,7 @@ The program accepts the following input arguments:
 * `-j/--jobs`: the number of jobs to run in parallel. The default value is 1.
 
 
-
-### Output
+## Output
 The output is a set of compressed files, each containing the structural data for individual proteins that obtained hits in the filtering step. These files will be used in subsequent steps of the workflow to map variants or positions onto the corresponding protein structures.
 
 In summary, the following directories and files are generated:
