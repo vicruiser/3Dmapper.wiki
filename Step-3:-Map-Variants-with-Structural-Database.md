@@ -16,6 +16,6 @@ This command maps the variants to the protein structures in the structural datab
     * [structuralDB](https://github.com/vicruiser/3Dmapper/tree/master/example/1-makestructuraldb/structural_db/structuralDB)
     * [varDB](https://github.com/vicruiser/3Dmapper/tree/master/example/2-makevariantsdb/DBs/varDB)
 
-3. Once the command has finished executing, you can find the resulting CSV files in the 3Dmapper/example/3-mapper directory. Note that the columns of these files contain information present in both the variants and the structural database files.
+3. Once the command has finished executing, you can find the resulting CSV files in the [3-mapper directory](https://github.com/vicruiser/3Dmapper/tree/master/example/3-mapper/3dmapper_results/csv). Note that the columns of these files contain information present in both the variants and the structural database files.
 
 Congratulations! Mapping of variants to the structural database is now complete. Great job!
