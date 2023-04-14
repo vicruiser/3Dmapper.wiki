@@ -1,5 +1,3 @@
-## Commands
-
   - [`makestructuraldb`](#makestructuraldb): Creates a protein structure database which automatically computes protein-protein, protein-ligand and protein-nucleic interfaces if any.
 ``` markdown
 makestructuraldb -pdb /path/to/pdb/file.pdb --blast_db /path/to/target_proteomeDB
