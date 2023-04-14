@@ -10,7 +10,8 @@ mapper -pid P09769 O15151 -psdb ../1-makestructuraldb/structural_db/structuralDB
 
 This command maps the variants to the protein structures in the structural database and produces four CSV files containing information about the variants based on whether they are mapped to the interface, structure, not mapped, or non-coding.
 
-  *  Input files: 
+*  Input files: 
+
     * [ID mapping talbe](https://github.com/vicruiser/3Dmapper/blob/master/example/3-mapper/dict_geneprot_GRCh38_uniprot.txt)
     * [structuralDB](https://github.com/vicruiser/3Dmapper/tree/master/example/1-makestructuraldb/structural_db/structuralDB)
     * [varDB](https://github.com/vicruiser/3Dmapper/tree/master/example/2-makevariantsdb/DBs/varDB)
