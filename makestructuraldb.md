@@ -6,7 +6,7 @@ To map variants or positions onto protein structures, we need a reference databa
 * A BLAST database that was generated using the `makeblastdb` BLAST command. 
 
 ### Input arguments
-
+Note: Crystallographic artifacts can be removed with the option `-b`, based on the [BioLiP artifact ligand list](https://zhanggroup.org/BioLiP/ligand_list). For the full list of possible input arguments, execute 'makeinterfacedb -h'.
 
 ### What `makestructuraldb` does
 
