@@ -1,4 +1,8 @@
-Now we are ready to map positions or variants to protein structures. 
+
+### What ```mapper```does?
+
+It merges data of protein variants to related protein structures. Specifically, it generates mapping between IDs of choice, such as protein, transcript, gene or variant IDs, using a conversion file provided by the user. 
+
 
 ### Input data
 The `mapper` command line tool requires specific input data to generate the mapping of protein, transcript, gene or variant IDs. Here is a breakdown of the input data required:
@@ -34,9 +38,6 @@ Input arguments of the program:
 * `-csv`: write the mapped data to a CSV file (default: False)
 * `-hdf`: write the mapped data to an HDF5 file using HDFStore (default: False)
 
-### What ```mapper```does?
-
-It merges data of protein variants to related protein structures. Specifically, it generates mapping between IDs of choice, such as protein, transcript, gene or variant IDs, using a conversion file provided by the user. 
 
 ### Output
 The output of the mapper command depends on the selected format:
