@@ -1,15 +1,30 @@
-## <a name="makestructuraldb"></a> 1. Generation of a local protein structures database with `makestructuraldb`
+To map variants or positions onto protein structures, we need a reference database of structural information. This database is generated using the `makestructuraldb` command. 
+### Inputs
 
-For each of the considered PDB files, `makeinterfacedb` automatically will: 
-1) Extract the PDB chain sequences. 
-2) BLAST PDB chain sequences (query) against the target proteome of interest (subject). 
-3) Retrieve structural data of hits passing the selected homology filtering.
+* PDB file(s) or a file with a list of PDBs in `.pdb` or `.cif` formats. Also accepts compressed files in `.gz` format.
+* A BLAST database that was generated using the `makeblastdb` BLAST command. 
 
-### Input files 
+The `makestructuraldb` command performs several tasks. :
 
--   A set of *PDB or CIF* files of interest (either real structures or models).
--   A target proteome BLAST database. More details on how to do this can be found in the example below.
+1. **Extract PDB chain sequences**: `makestructuraldb` extracts the amino acid sequences of each chain in the PDB files provided. This is necessary because we need to compare the sequences of the proteins in our dataset to those in the PDBs.
 
+2. **BLAST PDB chain sequences against target proteome**: The chain sequences extracted from the PDBs are compared against the proteome of interest using BLAST. This step involves two parts:
+
+     * **Generate BLAST database**: First, we need to create a BLAST database from the proteome of interest. This is done using the makeblastdb command, which accepts a FASTA file containing the protein sequences.
+
+     * **BLAST search*: the BLAST search is done automatically using the PDB chain sequences as queries and the target proteome as the subject. The search is performed using the blastp program from the BLAST suite of tools.
+
+3. **Filtering of BLAST hits**: After running the BLAST search, we filter the hits based on user-defined criteria such as e-value, identity percent, and coverage. This step ensures that only high-quality hits are used to create the reference database.
+
+4. **Retrieve structural data of hits**: For the hits that pass the filtering step, we retrieve the corresponding structural data. This includes information about the atomic coordinates of the protein.
+
+5. **Calculate interfaces*: Finally, `makestructuraldb` calculates the interfaces between proteins, ligands, and nucleic acids based on a distance cutoff. 
+
+### Output
+The output of Step 1 is a set of compressed files, each containing the structural data for individual proteins that obtained hits in the filtering step. These files will be used in subsequent steps of the tutorial to map variants or positions onto the corresponding protein structures.
+
+
+***
 ### Example
 
 In this example, we are going to **generate a structural database of human proteins**.
@@ -75,14 +90,7 @@ The output is a 22 column tab-delimited file. In all cases, **"PDB chain"** refe
 | **PDB_alignment_end**                    | Alignment end position in PDB chain protein sequence                                                                                                |
 | **Structure_feature_id**                 | As `PDB_code`\_`Protein_accession`\_`PDB_chain`\_`PDB_interacting_chain`\_`Interaction_type`                                                        |
 
-## <a name="makepsdb"></a>  2. Split structural data DB with `makepsdb`
 
-To reduce the computational workload during the mapping process, the structural data set generated in the previous step is divided, by protein IDs, into individual files by executing the following command:
-
-``` markdown
-makepsdb -psdb makeinterfacedb_output.txt -s
-```
-The option `-s` indicates that the makeinterfacedb_output.txt will be sorted, which accelerates the splitting process when the structural database is big. 
 
 ### Output
 The following directories and files are generated:
