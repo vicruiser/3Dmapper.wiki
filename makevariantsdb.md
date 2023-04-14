@@ -1,6 +1,6 @@
 To accelerate the mapping process, we need to split variants or annotated positions files by individual transcript IDs. 
 
-## What `makevariantsdb` does 
+## What `makevariantsdb` does? 
 
 Splits the variants/positions file by transcript ID into individual files using `awk` and `sed` command lines. 
 
