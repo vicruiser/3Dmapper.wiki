@@ -1,9 +1,14 @@
 To map variants or positions onto protein structures, we need a reference database of structural information. This database is generated using the `makestructuraldb` command. 
 
-### Input
+### Input files
 
 * PDB file(s) or a file with a list of PDBs in `.pdb` or `.cif` formats. Also accepts compressed files in `.gz` format.
 * A BLAST database that was generated using the `makeblastdb` BLAST command. 
+
+### Input arguments
+
+
+### What `makestructuraldb` does
 
 The `makestructuraldb` command performs several tasks. :
 
