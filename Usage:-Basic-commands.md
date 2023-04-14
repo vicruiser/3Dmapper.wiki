@@ -4,11 +4,11 @@
 ``` markdown
 makestructuraldb -pdb /path/to/pdb/file.pdb --blast_db /path/to/target_proteomeDB
 ```
-  - [`makevariantsdb`](#makevariantsdb): a file containing protein variants and positions to enable efficient mapping onto 3D structures afterwards. 
+  - [`makevariantsdb`](#makevariantsdb): Splits a file containing protein variants/positions to enable efficient mapping onto 3D structures afterwards. 
 ``` markdown
 makevariantsdb -vf /path/to/variants/file
 ```
-  - [`mapper`](#mapper): Map variants or protein positions to the structure of proteins, including their interfaces. 
+  - [`mapper`](#mapper): Maps variants/protein positions to the structure of proteins, including their interfaces. 
 ``` markdown
 mapper -pid protein *or* transcript *or* gene *or* variantID -psdb /path/to/structuralDB -vdb /path/to/variantDB/ -ids idmapping_file.txt -csv
 ```
