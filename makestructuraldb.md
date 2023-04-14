@@ -10,9 +10,9 @@ Note: Crystallographic artifacts can be removed with the option `-b`, based on t
 
 ### What `makestructuraldb` does
 
-The `makestructuraldb` command performs several tasks. :
+The `makestructuraldb` command performs several tasks:
 
-1. **Extract PDB chain sequences**: `makestructuraldb` extracts the amino acid sequences of each chain in the PDB files provided. This is necessary because we need to compare the sequences of the proteins in our dataset to those in the PDBs.
+1. **Extracts PDB chain sequences**: `makestructuraldb` extracts the amino acid sequences of each chain in the PDB files provided. This is necessary because we need to compare the sequences of the proteins in our dataset to those in the PDBs.
 
 2. **BLAST PDB chain sequences against target proteome**: The chain sequences extracted from the PDBs are compared against the proteome of interest using BLAST. This step involves two parts:
 
@@ -22,9 +22,9 @@ The `makestructuraldb` command performs several tasks. :
 
 3. **Filtering of BLAST hits**: After running the BLAST search, we filter the hits based on user-defined criteria such as e-value, identity percent, and coverage. This step ensures that only high-quality hits are used to create the reference database.
 
-4. **Retrieve structural data of hits**: For the hits that pass the filtering step, we retrieve the corresponding structural data. This includes information about the atomic coordinates of the protein.
+4. **Retrieves structural data of hits**: For the hits that pass the filtering step, we retrieve the corresponding structural data. This includes information about the atomic coordinates of the protein.
 
-5. **Calculate interfaces**: Finally, `makestructuraldb` calculates the interfaces between proteins, ligands, and nucleic acids based on a distance cutoff. 
+5. **Calculates interfaces**: Finally, `makestructuraldb` calculates the interfaces between proteins, ligands, and nucleic acids based on a distance cutoff. 
 
 ### Output
 The output is a set of compressed files, each containing the structural data for individual proteins that obtained hits in the filtering step. These files will be used in subsequent steps of the workflow to map variants or positions onto the corresponding protein structures.
