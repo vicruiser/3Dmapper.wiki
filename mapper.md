@@ -1,10 +1,10 @@
 
-### What ```mapper```does?
+## What ```mapper```does?
 
 It merges data of protein variants to related protein structures. Specifically, it generates mapping between IDs of choice, such as protein, transcript, gene or variant IDs, using a conversion file provided by the user. 
 
 
-### Input data
+## Input data
 The `mapper` command line tool requires specific input data to generate the mapping of protein, transcript, gene or variant IDs. Here is a breakdown of the input data required:
 
 * **Interfaces database directory path**: This is a directory path to the interfaces database that was previously generated using the makestructuralsdb command line tool.
@@ -14,7 +14,7 @@ The `mapper` command line tool requires specific input data to generate the mapp
 
 It is essential to provide accurate input data to obtain the desired output from the `mapper` command line tool.
 
-### Input arguments 
+## Input arguments 
 
 Input arguments of the program:
 
@@ -39,7 +39,7 @@ Input arguments of the program:
 * `-hdf`: write the mapped data to an HDF5 file using HDFStore (default: False)
 
 
-### Output
+## Output
 The output of the mapper command depends on the selected format:
 
 * CSV: Generates 4 files, containing the following mapping results:
