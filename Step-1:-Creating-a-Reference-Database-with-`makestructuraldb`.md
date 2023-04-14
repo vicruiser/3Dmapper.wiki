@@ -13,73 +13,20 @@ This command will generate three files with name "human_proteome_uniprot" and ex
 
 ### Download PDB files
 
-If you would like to retrieve structural data for proteins that currently do not have structure in PDB, you can download all the files in PDB and rely on sequence homology to find structural homologs. In the example, we downloaded PDBs and AlphaFold2 models related to the transcripts of interest. These files can be found in the [pdbs](https://github.com/vicruiser/3Dmapper/tree/master/example/1-makestructuraldb/pdbs) folder.
+If you would like to retrieve structural data for proteins that currently do not have structure in PDB, you can download all the files in PDB and rely on sequence homology to find structural homologs. To reproduce our example, we downloaded PDBs and AlphaFold2 models related to the transcripts of interest. These files can be found in the [pdbs](https://github.com/vicruiser/3Dmapper/tree/master/example/1-makestructuraldb/pdbs) folder.
 
-### Build the structural database
+### Execute `makestructuraldb`
+In Terminal, `cd` to *1-makestructuraldb* and execute the following code:
 
-You can input the PDB data in three different ways:
-
-  - As a list of files directly specified in the command line:
 ``` markdown
-makestructuraldb -pdb pdb_dir/* --blast_db target_proteome_db
+makestructuraldb --pdb input_pdbs.txt --blast_db human_proteome_blastdb/human_proteome_uniprot --pident 95
 ```
-``` markdown
-makestructuraldb -pdb pdbfile.cif --blast_db target_proteome_db
-makestructuraldb --pdb 100d.cif.gz --blast_db human_proteome_uniprot --biolip --pident 50
-```
--   As a plain text file (.txt) with one PDB file path per line: 
-``` bash
-makeinterfacedb -pdb list_pdbs.txt --blast_db target_proteome_db
-```
-Note: Crystallographic artifacts can be removed with the option `-b`, based on the [BioLiP artifact ligand list](https://zhanggroup.org/BioLiP/ligand_list). For the full list of possible input arguments, execute 'makeinterfacedb -h'. 
+The inputs are [list](https://github.com/vicruiser/3Dmapper/blob/master/example/1-makestructuraldb/input_pdbs.txt) and [human_proteome](https://github.com/vicruiser/3Dmapper/tree/master/example/1-makestructuraldb/human_proteome_blastdb)
+
 
 ### Output
 
-
-The output is a 22 column tab-delimited file. In all cases, **"PDB chain"** refers to the extracted PDB chain or query sequence from each PDB file and **"Protein"** refers to the hit sequence found with the BLAST search against the target proteome. A more detailed description of the meaning of each column ID is specified in the table below.
-
-
-| Column name                              | Notes                                                                                                                                           |
-|:-----------------------------------------|:--------------------------------------------------------------------------------------------------------------------|
-| **Protein_accession**  | Target protein ID Length of the target protein sequence   |
-| **Protein_length**     | Length of protein sequence  |
-| **Protein_position**                     | Positions relative to the target protein sequence  |
-| **Protein_aa**                           | Amino acids corresponding to the target protein positions                                                                                           |
-| **PDB_code**                             | PDB ID                                                                                                                                              |
-| **PDB_chain**                            | ID of the template PDB protein chain                                                                                                                |
-| **PDB_chain_length**                     | Length of PDB chain sequence                                                                                                                    |
-| **PDB_3D_position**                      | Position in the PDB chain **structure**                                                                                                           |
-| **PDB_seq_position**                     | Position in the PDB chain **sequence**                                                                                                              |
-| **PDB_aa**                               | Amino acids corresponding to both the PDB sequence and 3D positions                                                                                 |
-| **Evalue**                               | E-value of the alignment between the query or PDB chain sequence and the target protein                                                             |
-| **Pident**                               | Identity percent between the query (PDB chain) and the target sequence (protein).                                                                   |
-| **Protein_coverage**                     | Coverage (%) of the target protein by the PDB chain sequence                                                                                        |
-| **Length_alignment**                     | Total length of the alignment between the query or PDB chain sequence and the target protein                                                        |
-| **Interaction_type**                     | Type of interface interaction: "protein","nucleic" or "ligand". NA means no interaction which represents the positions of the rest of the structure |
-| **PDB_interacting_chain**                | Interacting PDB chain ID with the template PDB chain. NA means no interaction which represents the positions of the rest of the structure           |
-| **PDB_interacting_3D_position**          | Position in the interacting PDB chain **structure**                                                                                                 |
-| **PDB_interacting_aa**                   | Amino acids corresponding to the interacting PDB structure positions                                                                                |
-| **Interface_min_distance**               | Minimum existing distance between the pair of selected positions participating in the interface                                                     |
-| **PDB_B\_factor**                        | Minimum B factor (or pLDDT in the case of AF2 models) observed in each PDB 3D position                                                              |
-| **PDB_interacting_B\_factor**            | Minimum B factor (or pLDDT in the case of AF2 models) observed in each PDB interacting 3D position                                                  |
-| **Protein_alignment_start**              | Alignment start position in target protein sequence                                                                                                 |
-| **Protein_alignment_end**                | Alignment end position in target protein sequence                                                                                                   |
-| **PDB_alignment_start**                  | Alignment start position in PDB chain protein sequence                                                                                              |
-| **PDB_alignment_end**                    | Alignment end position in PDB chain protein sequence                                                                                                |
-| **Structure_feature_id**                 | As `PDB_code`\_`Protein_accession`\_`PDB_chain`\_`PDB_interacting_chain`\_`Interaction_type`                                                        |
+The corresponding output can be found in folder [structural_db](https://github.com/vicruiser/3Dmapper/tree/master/example/1-makestructuraldb/structural_db). For the selected input PDBs, structural information was found for 11 proteins (see [structuralDB](https://github.com/vicruiser/3Dmapper/tree/master/example/1-makestructuraldb/structural_db/structuralDB)). 
 
 
 
-### Output
-The following directories and files are generated:
-
-    |__DBs
-         |_____makepsdb.log
-         |_____makepsdb.report
-         |_____psdb
-                |_____prot_ID1.txt
-                |_____prot_ID2.txt        
-                |_____...        
-                |_____prot_IDn.txt        
-
-By default, a directory called *DBs* is created containing files *makepsdb.log* and *makepsdb.report*, which inform about the the executed command and the *psdb* directory which contains the splitted files.
