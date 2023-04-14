@@ -8,18 +8,18 @@ To map variants or positions onto protein structures, we need a reference databa
 ### Input arguments
 The program accepts the following input arguments:
 
-* --pdb (required): the path to one or more PDB files.
-* --blast_db (required): the path to the proteome files, which are the output of makeblastdb.
-* -o/--out: the output directory where results will be saved. By default, the directory is set to "./structural_db".
-* -d/--dist: the inter-residue distance threshold in angstroms. The default value is 5.
-* -t/--int-type: the interface definition. The options are: 'noh' (by default) to calculate distance considering heavy atoms only; 'calpha' to compute CA-CA distance; or 'cbeta' to measure distances between CB-CB (CA in the case of Glycine).
-* -e/--evalue: the e-value threshold in BLAST. The default value is 1e-7.
-* --pident: the percent identity threshold between the query (PDB chain) and hit (protein) sequences. The default value is 20 percent.
-* -c/--coverage: the percent coverage threshold of the protein sequence (how much of the protein sequence is covered by the PDB sequence). The default value is 0 percent.
-* --interaction: the interaction type. The options are: 'protein', 'ligand', 'nucleic', a combination of the previous separated by space, or 'all' (by default).
-* --biolip: consider the BioLiP list (https://zhanggroup.org/BioLiP/ligand_list) to remove artifact ligands? The default value is False.
-* -p/--parallel: parallelize the process. The default value is False.
-* -j/--jobs: the number of jobs to run in parallel. The default value is 1.
+* `--pdb` (required): the path to one or more PDB files.
+* `--blast_db` (required): the path to the proteome files, which are the output of makeblastdb.
+* `-o/--out`: the output directory where results will be saved. By default, the directory is set to "./structural_db".
+* `-d/--dist`: the inter-residue distance threshold in angstroms. The default value is 5.
+* `-t/--int-type`: the interface definition. The options are: 'noh' (by default) to calculate distance considering heavy atoms only; 'calpha' to compute CA-CA distance; or 'cbeta' to measure distances between CB-CB (CA in the case of Glycine).
+* `-e/--evalue`: the e-value threshold in BLAST. The default value is 1e-7.
+* `--pident`: the percent identity threshold between the query (PDB chain) and hit (protein) sequences. The default value is 20 percent.
+* `-c/--coverage`: the percent coverage threshold of the protein sequence (how much of the protein sequence is covered by the PDB sequence). The default value is 0 percent.
+* `--interaction`: the interaction type. The options are: 'protein', 'ligand', 'nucleic', a combination of the previous separated by space, or 'all' (by default).
+* `--biolip`: consider the BioLiP list (https://zhanggroup.org/BioLiP/ligand_list) to remove artifact ligands? The default value is False.
+* `-p/--parallel`: parallelize the process. The default value is False.
+* `-j/--jobs`: the number of jobs to run in parallel. The default value is 1.
 
 ### What `makestructuraldb` does
 
