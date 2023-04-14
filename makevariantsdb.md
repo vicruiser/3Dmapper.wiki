@@ -1,6 +1,10 @@
 To accelerate the mapping process, we need to split variants or annotated positions files by individual transcript IDs. 
 
-### Input files
+## What `makevariantsdb` does 
+
+Splits the variants/positions file by transcript ID into individual files using `awk` and `sed` command lines. 
+
+## Input files
 
 * **Variants file**: The input annotated genomic variants file must be either in [VCF](https://en.wikipedia.org/wiki/Variant_Call_Format), [VEP](https://www.ensembl.org/info/docs/tools/vep/vep_formats.html#defaultout) or [MAF](https://docs.gdc.cancer.gov/Data/File_Formats/MAF_Format/) default format. Additionally, a VEP-like format is admissible which must contain at least the following columns: 
 
@@ -24,7 +28,7 @@ An example of a position file would be:
 
 This file it is not only useful to map positions or variants to protein structures, but also to find analogous positions of one protein in other protein structures across evolution. For example, if we have identified interesting positions in a protein, we can map this positions not only to the true structure, but also to other protein homologs, avoiding the obstacle of manual alignment and mapping. 
 
-### Input arguments
+## Input arguments
 
 * `--varfile, -vf`: input VCF, VEP or VEP-like file(s).
 * `--maf_file, -maf`: input MAF file(s).
@@ -34,11 +38,9 @@ This file it is not only useful to map positions or variants to protein structur
 * `--parallel, -p`: speed up running time. Depends on GNU Parallel. O. Tange(2011): GNU Parallel - The Command-Line Power Tool, login: The USENIX Magazine, February 2011: 42-47.
 * `--jobs, -j`: number of jobs to run in parallel. Default is 1.
 
-### What `makevariantsdb` does 
 
-Splits the variants/positions file by transcript ID into individual files using `awk` and `sed` command lines. 
 
-### Output
+## Output
 The following directories and files are generated:
 
     |__DBs
