@@ -23,7 +23,7 @@ The `makestructuraldb` command performs several tasks:
 * **PDB file(s)** or **a file with a list of PDBs** in **.pdb** or **.cif** formats. Also accepts compressed files in **.gz** format.
 * A BLAST database that was generated using the `makeblastdb` BLAST command. 
 
-### Input arguments
+## Input arguments
 The program accepts the following input arguments:
 
 * `--pdb` (required): the path to one or more PDB files.
