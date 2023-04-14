@@ -1,62 +1,40 @@
-To map variants or positions onto protein structures, we need a reference database of structural information. This database is generated using the `makestructuraldb` command. 
-### Inputs
+In the first part of the tutorial, we are going to generate a protein structural database related to 2 human transcripts with Ensembl IDs **ENST00000367182** and **ENST00000374005**.
 
-* PDB file(s) or a file with a list of PDBs in `.pdb` or `.cif` formats. Also accepts compressed files in `.gz` format.
-* A BLAST database that was generated using the `makeblastdb` BLAST command. 
-
-The `makestructuraldb` command performs several tasks. :
-
-1. **Extract PDB chain sequences**: `makestructuraldb` extracts the amino acid sequences of each chain in the PDB files provided. This is necessary because we need to compare the sequences of the proteins in our dataset to those in the PDBs.
-
-2. **BLAST PDB chain sequences against target proteome**: The chain sequences extracted from the PDBs are compared against the proteome of interest using BLAST. This step involves two parts:
-
-     * **Generate BLAST database**: First, we need to create a BLAST database from the proteome of interest. This is done using the makeblastdb command, which accepts a FASTA file containing the protein sequences.
-
-     * **BLAST search*: the BLAST search is done automatically using the PDB chain sequences as queries and the target proteome as the subject. The search is performed using the blastp program from the BLAST suite of tools.
-
-3. **Filtering of BLAST hits**: After running the BLAST search, we filter the hits based on user-defined criteria such as e-value, identity percent, and coverage. This step ensures that only high-quality hits are used to create the reference database.
-
-4. **Retrieve structural data of hits**: For the hits that pass the filtering step, we retrieve the corresponding structural data. This includes information about the atomic coordinates of the protein.
-
-5. **Calculate interfaces*: Finally, `makestructuraldb` calculates the interfaces between proteins, ligands, and nucleic acids based on a distance cutoff. 
-
-### Output
-The output of Step 1 is a set of compressed files, each containing the structural data for individual proteins that obtained hits in the filtering step. These files will be used in subsequent steps of the tutorial to map variants or positions onto the corresponding protein structures.
-
-
-***
-### Example
-
-In this example, we are going to **generate a structural database of human proteins**.
+### Build a BLAST protein database
 
 1)  Retrieve the human proteome in FASTA format. This can be done using a public repository such as [UniProt](https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/reference_proteomes/Eukaryota/UP000005640/UP000005640_9606.fasta.gz) or [Ensembl](http://ftp.ensembl.org/pub/release-104/fasta/homo_sapiens/pep/Homo_sapiens.GRCh38.pep.all.fa.gz).
 
-2)  Build a BLAST protein database for the BLAST search: 
+2)  Generate the BLAST protein database 
 
 ``` markdown
-makeblastdb -in target_proteome.fasta -dbtype prot -out target_proteome_db
+makeblastdb -in UP000005640_9606.fasta.gz -dbtype prot -out human_proteome_uniprot
 ```
-This command will generate three files with name "target_proteome_db" and extensions `.phr`, `.pin` and `.psq`.
+This command will generate three files with name "human_proteome_uniprot" and extensions `.phr`, `.pin` and `.psq`. They can be found in the [human_proteome_blastdb](https://github.com/vicruiser/3Dmapper/tree/master/example/1-makestructuraldb/human_proteome_blastdb) folder.
 
-3)  Download a set of PDB files of interest. If you would like to retrieve structural data for proteins that currently do not have structure in PDB, you can download all the files in PDB and rely on sequence homology to find structural homologs.
+### Download PDB files
 
-4)  Build the structural database. You can input the PDB data in three different ways:
+If you would like to retrieve structural data for proteins that currently do not have structure in PDB, you can download all the files in PDB and rely on sequence homology to find structural homologs. In the example, we downloaded PDBs and AlphaFold2 models related to the transcripts of interest. These files can be found in the [pdbs](https://github.com/vicruiser/3Dmapper/tree/master/example/1-makestructuraldb/pdbs) folder.
+
+### Build the structural database
+
+You can input the PDB data in three different ways:
 
   - As a list of files directly specified in the command line:
 ``` markdown
-makeinterfacedb -pdb pdb_dir/* --blast_db target_proteome_db
+makestructuraldb -pdb pdb_dir/* --blast_db target_proteome_db
 ```
 ``` markdown
 makestructuraldb -pdb pdbfile.cif --blast_db target_proteome_db
 makestructuraldb --pdb 100d.cif.gz --blast_db human_proteome_uniprot --biolip --pident 50
 ```
 -   As a plain text file (.txt) with one PDB file path per line: 
-``` markdown
+``` bash
 makeinterfacedb -pdb list_pdbs.txt --blast_db target_proteome_db
 ```
-Note: Crystallographic artifacts can be removed with the option `-b`, based on the [BioLiP artifact ligand list](https://zhanggroup.org/BioLiP/ligand_list).
+Note: Crystallographic artifacts can be removed with the option `-b`, based on the [BioLiP artifact ligand list](https://zhanggroup.org/BioLiP/ligand_list). For the full list of possible input arguments, execute 'makeinterfacedb -h'. 
 
 ### Output
+
 
 The output is a 22 column tab-delimited file. In all cases, **"PDB chain"** refers to the extracted PDB chain or query sequence from each PDB file and **"Protein"** refers to the hit sequence found with the BLAST search against the target proteome. A more detailed description of the meaning of each column ID is specified in the table below.
 
