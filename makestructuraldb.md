@@ -1,6 +1,6 @@
 To map variants or positions onto protein structures, we need a reference database of structural information. This database is generated using the `makestructuraldb` command. 
 
-## What `makestructuraldb` does
+## What `makestructuraldb` does?
 
 The `makestructuraldb` command performs several tasks:
 
