@@ -2,7 +2,7 @@
  * [Roadmap](https://github.com/vicruiser/3Dmapper/wiki/Roadmap)
  * [Installation](https://github.com/vicruiser/3Dmapper/wiki/Installation)
  * [Basic commands](https://github.com/vicruiser/3Dmapper/wiki/Usage:-Basic-commands)
-     *[makestructuraldb](https://github.com/vicruiser/3Dmapper/wiki/makestructuraldb)
+     * [makestructuraldb](https://github.com/vicruiser/3Dmapper/wiki/makestructuraldb)
  * [Tutorial mode](https://github.com/vicruiser/3Dmapper/wiki/Usage%3A-Tutorial-mode)
     * [Step 1. Generation of a protein structural DB](https://github.com/vicruiser/3Dmapper/wiki/Step-1:-Creating-a-Reference-Database-with-makestructuraldb)
     * [makevariantsdb](https://github.com/vicruiser/3Dmapper/wiki/step2)
