@@ -24,7 +24,7 @@ The `makestructuraldb` command performs several tasks. :
 
 4. **Retrieve structural data of hits**: For the hits that pass the filtering step, we retrieve the corresponding structural data. This includes information about the atomic coordinates of the protein.
 
-5. **Calculate interfaces*: Finally, `makestructuraldb` calculates the interfaces between proteins, ligands, and nucleic acids based on a distance cutoff. 
+5. **Calculate interfaces**: Finally, `makestructuraldb` calculates the interfaces between proteins, ligands, and nucleic acids based on a distance cutoff. 
 
 ### Output
 The output is a set of compressed files, each containing the structural data for individual proteins that obtained hits in the filtering step. These files will be used in subsequent steps of the tutorial to map variants or positions onto the corresponding protein structures.
