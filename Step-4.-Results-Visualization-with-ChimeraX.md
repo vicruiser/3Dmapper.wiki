@@ -1,4 +1,4 @@
-To visualize the mapping [results](https://github.com/vicruiser/3Dmapper/tree/master/example/3-mapper/3dmapper_results/csv) obtained in [Step 3](https://github.com/vicruiser/3Dmapper/wiki/Step-3:-Map-Variants-with-Structural-Database), execute the following code:
+To visualize the mapping [results](https://github.com/vicruiser/3Dmapper/tree/master/example/3-mapper/3dmapper_results/csv) obtained in [Step 3](https://github.com/vicruiser/3Dmapper/wiki/Step-3.-Map-Variants-with-Structural-Database), execute the following code:
 
 ``` markdown
 makevisualization -p list_pdbs.txt --pdb_list -i ../3-mapper/3dmapper_results/csv/InterfacePositions_pident20.0_isoform_all_consequence_all.csv --force -s ../3-mapper/3dmapper_results/csv/StructurePositions_pident20.0_isoform_all_consequence_all.csv -is sphere
