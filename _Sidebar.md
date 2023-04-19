@@ -10,5 +10,5 @@
     * [Step 1. Generation of a Protein Structural DB](https://github.com/vicruiser/3Dmapper/wiki/Step-1.-Creating-a-Reference-Database-with-makestructuraldb)
     * [Step 2. Generation of a Variant DB](https://github.com/vicruiser/3Dmapper/wiki/Step-2.-Generation-of-a-Variant-Database)
     * [Step 3. Map Variants with Structural Database](https://github.com/vicruiser/3Dmapper/wiki/Step-3.-Map-Variants-with-Structural-Database)
-    * [Step 4. Results Visualization (Optional)](https://github.com/vicruiser/3Dmapper/wiki/Step-4.-Results-Visualization-with-ChimeraX)
+    * [Step 4. Results Visualization](https://github.com/vicruiser/3Dmapper/wiki/Step-4.-Results-Visualization-with-ChimeraX)
  * [Parallelization](https://github.com/vicruiser/3Dmapper/wiki/Parallelization)
