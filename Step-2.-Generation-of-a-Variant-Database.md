@@ -2,7 +2,7 @@ The second step of the pipeline involves generating a variants database and spli
 
 To generate variant databases follow these steps:
 
-1. In Terminal, `cd to the [2-makevariantsdb directory](https://github.com/vicruiser/3Dmapper/tree/master/example/2-makevariantsdb).
+1. In Terminal, `cd` to the [2-makevariantsdb directory](https://github.com/vicruiser/3Dmapper/tree/master/example/2-makevariantsdb).
 2. Execute the following command to split the variants.vep file:
 
 ```bash
