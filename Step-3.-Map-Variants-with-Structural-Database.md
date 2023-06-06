@@ -12,7 +12,7 @@ This command maps the variants to the protein structures in the structural datab
 
 *  Input files: 
 
-    * [ID mapping talbe](https://github.com/vicruiser/3Dmapper/blob/master/example/3-mapper/dict_geneprot_GRCh38_uniprot.txt)
+    * [ID mapping table](https://github.com/vicruiser/3Dmapper/blob/master/example/3-mapper/dict_geneprot_GRCh38_uniprot.txt)
     * [structuralDB](https://github.com/vicruiser/3Dmapper/tree/master/example/1-makestructuraldb/structural_db/structuralDB)
     * [varDB](https://github.com/vicruiser/3Dmapper/tree/master/example/2-makevariantsdb/DBs/varDB)
 
