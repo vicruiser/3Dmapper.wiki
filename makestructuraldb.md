@@ -8,7 +8,7 @@ The `makestructuraldb` command performs several tasks:
 
 2. **BLAST PDB chain sequences against target proteome**: The chain sequences extracted from the PDBs are compared against the proteome of interest using BLAST. This step involves two parts:
 
-     * **Generate BLAST database**: First, we need to create a BLAST database from the proteome of interest. This is done using the makeblastdb command, which accepts a FASTA file containing the protein sequences.
+     * **Generate BLAST database**: First, we need to create a BLAST database from the proteome of interest. This is done using the makeblastdb command, which accepts a FASTA file containing the protein sequences. **IMPORTANT!!!: Please note that the use of protein IDs containing the '|' symbol, such as those used in Uniprot, might induce errors when generating output files and the use of alternative IDs are recommended.** 
 
      * **BLAST search**: the BLAST search is done automatically using the PDB chain sequences as queries and the target proteome as the subject. The search is performed using the blastp program from the BLAST suite of tools.
 
